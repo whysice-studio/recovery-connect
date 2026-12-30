@@ -1,4 +1,4 @@
-const CACHE = 'rc-shell-v3';
+const CACHE = 'rc-shell-v4';
 const SHELL = [
   '/',
   '/index.html',

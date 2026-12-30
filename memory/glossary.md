@@ -1,0 +1,22 @@
+# Glossary
+
+Decoder ring for RecoveryConnect and Whysice shorthand. Seeded 2026-12-30 from the repo; (inferred) means unconfirmed.
+
+| Term | Expansion | Notes |
+|------|-----------|-------|
+| MDOC | Maine Department of Corrections (inferred) | Appears in page names "MDOC Data & Reports" |
+| Open Door | Direction D home-page design | Shipped 2026-12-10; mockups/direction-d-open-door.html |
+| Pocket Packet | Printable one-page resource list | ?view=packet_mine; sessionStorage only |
+| Helper mode | Third-person copy for a friend or case manager | "Who it's for" search control |
+| Stages | Right now, Pre-Release, Just Released, Building Forward, I had a setback | Tabs in the sticky header |
+| Crisis strip | 988, SAMHSA 1-800-662-4357, Never Use Alone 1-800-484-3731 | Red strip at the top of every page |
+| PGE | Planner, Generator, Evaluator | pge-orchestrator plugin; "evaluator fix round" in commits |
+| Motion layer | whysice-motion.css / .js button-lift | Shared across Whysice sites |
+| version.json | Deployed commit date | Read by the Whysice hub |
+
+## Open questions
+1. Your name, role and whether anyone else works on Whysice or RecoveryConnect.
+2. What Whysice is (studio, nonprofit, side project?) and what other sites it runs.
+3. What the Maine DOC Research Platform is and what "updated" means before its links come back.
+4. Does MDOC stand for Maine Department of Corrections?
+5. Who the RecoveryConnect audience partners are (case managers, DOC staff, recovery centers?) and whether any are named people you deal with.

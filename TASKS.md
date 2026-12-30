@@ -1,7 +1,7 @@
 # Tasks
 
 ## Active
-- [ ] **Decode workplace shorthand for memory bootstrap** - answer the open questions in memory/glossary.md (who you are, what Whysice is, status of the companion sites)
+- [ ] **Decode workplace shorthand for memory bootstrap** - answer the open questions in memory/glossary.md (remaining: your name/role, what Whysice is, status of the companion sites, any partner organizations)
 - [ ] **Decide where todos live going forward** - TASKS.md in this repo is the default until you pick somewhere else
 
 ## Waiting On

@@ -3,17 +3,17 @@
 Seeded 2026-12-30 from the repository history only. Items marked (inferred) come from commits, PRs and the changelog, not from the user, and need confirming.
 
 ## Me
-Whysice (GitHub handle). Builds and maintains RecoveryConnect. Name, role and team not yet captured.
+Whysice (GitHub handle). Solo builder and maintainer of RecoveryConnect and the other Whysice sites; no team. Name and role title not yet captured.
 
 ## People
 | Who | Role |
 |-----|------|
-| (none captured yet) | |
+| (none) | Solo project; no collaborators |
 
 ## Terms
 | Term | Meaning |
 |------|---------|
-| MDOC | Maine Department of Corrections (inferred) |
+| MDOC | Maine Department of Corrections (confirmed) |
 | Open Door | The shipped home-page design, Direction D of four mockups |
 | Pocket Packet | One-page printable list of saved resources, kept in sessionStorage only |
 | Helper mode | "Who it's for" switch that rewrites copy in the third person for someone helping a friend or client |

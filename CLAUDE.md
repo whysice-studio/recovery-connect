@@ -3,7 +3,7 @@
 Seeded 2026-12-30 from the repository history only. Items marked (inferred) come from commits, PRs and the changelog, not from the user, and need confirming.
 
 ## Me
-Whysice (GitHub handle). Solo builder and maintainer of RecoveryConnect and the other Whysice sites; no team. Name and role title not yet captured.
+Whysice (GitHub handle). Solo founder of Whysice (LLC planned, not yet registered). Builds and maintains RecoveryConnect and is standing up other sites and projects alongside it. Name and role title not yet captured.
 
 ## People
 | Who | Role |
@@ -23,8 +23,9 @@ Whysice (GitHub handle). Solo builder and maintainer of RecoveryConnect and the 
 | Name | What |
 |------|------|
 | **RecoveryConnect** | Static site of recovery and reentry resources across Maine, free to use. Hosted on Netlify from the repo root. |
-| **Maine DOC Research Platform** | Companion Whysice site; links from RecoveryConnect paused until it is updated (inferred) |
-| **Whysice hub** | "More from Whysice" site that reads version.json from each Whysice site (inferred) |
+| **Whysice** | Planned LLC name, not yet registered. Umbrella for RecoveryConnect and other sites and projects still being built. Work in progress. |
+| **Maine DOC Research Platform** | Companion Whysice site, still in progress; links from RecoveryConnect paused until it is ready |
+| **Whysice hub** | "More from Whysice" site that reads version.json from each Whysice site; in progress |
 
 ## Preferences
 - Privacy first: no third-party fonts, scripts or persistent storage on RecoveryConnect, because visitors use shared devices

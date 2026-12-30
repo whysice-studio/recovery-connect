@@ -16,7 +16,7 @@ Decoder ring for RecoveryConnect and Whysice shorthand. Seeded 2026-12-30 from t
 
 ## Open questions
 1. Your name and role title. (Confirmed 2026-12-30: it is just you, no collaborators.)
-2. What Whysice is (studio, nonprofit, side project?) and what other sites it runs.
+2. ~~What Whysice is~~ Confirmed 2026-12-30: planned LLC name, other sites and projects in progress. Names of those other projects still unknown.
 3. What the Maine DOC Research Platform is and what "updated" means before its links come back.
 4. ~~Does MDOC stand for Maine Department of Corrections?~~ Confirmed yes, 2026-12-30.
 5. Who the RecoveryConnect audience partners are (case managers, DOC staff, recovery centers?) and whether any are named people you deal with.

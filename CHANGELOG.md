@@ -1,5 +1,26 @@
 # Changelog
 
+New entries go under Unreleased, in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html); the current version is in `VERSION`. The dated entries under 0.1.0 predate this format and are kept as written.
+
+## [Unreleased]
+
+### Added
+
+- The Git workflow standard for this repository: GIT_SOURCE_OF_TRUTH.md, CLAUDE.md, a README, CI checks (build-test, changelog, pr-title, secret-scan), release automation, commit hooks, CODEOWNERS, and pull request and issue templates.
+
+### Changed
+
+- The license file is now named LICENSE so GitHub recognizes it. The text is unchanged.
+- Repository housekeeping files are no longer reachable as pages on the live site.
+
+### Removed
+
+- The local agent settings file is no longer tracked.
+
+## [0.1.0] - 2026-12-30
+
+Baseline: the site as it stood when this repository adopted the Git workflow standard. The dated entries below are its history.
+
 ## 2026-12-30: One flat list of fourteen needs (information architecture, steps 2 to 7)
 
 Built from memory/projects/recoveryconnect-ia-plan.md. Steps 1 and 8, the tree tests with real participants, are not code; the kit for them is in research/tree-test-kit.md. Every label below is a candidate until that test says otherwise.

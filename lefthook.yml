@@ -1,0 +1,23 @@
+# Fast local checks (GIT_SOURCE_OF_TRUTH section 9). CI is still the enforcement.
+# Install once per clone: lefthook install
+pre-commit:
+  parallel: true
+  commands:
+    whitespace:
+      run: git diff --cached --check
+    lint:
+      run: >
+        if [ -f package.json ] && grep '"lint"' package.json >/dev/null;
+        then npm run lint;
+        fi
+    secrets:
+      run: >
+        if command -v gitleaks >/dev/null 2>&1;
+        then gitleaks protect --staged --redact --no-banner;
+        else echo "gitleaks not installed locally; CI will scan for secrets";
+        fi
+
+commit-msg:
+  commands:
+    subject:
+      run: sh scripts/check-subject.sh --file {1}

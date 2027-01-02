@@ -17,6 +17,10 @@ New entries go under Unreleased, in [Keep a Changelog](https://keepachangelog.co
 
 - The local agent settings file is no longer tracked.
 
+### Fixed
+
+- Offline: a request for a page asset that was never cached now gets a clear "Offline" answer from the service worker instead of an unexplained network error.
+
 ## [0.1.0] - 2026-12-30
 
 Baseline: the site as it stood when this repository adopted the Git workflow standard. The dated entries below are its history.

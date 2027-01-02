@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match('/index.html').then((shell) => shell || offline()))
     );
     return;
   }
@@ -61,7 +61,18 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => cached);
+        .catch(() => offline());
     })
   );
 });
+
+// A real Response for an uncached request that fails offline. Returning
+// undefined here made respondWith() reject, which surfaced as a network
+// error with no status instead of an answer the page can reason about.
+function offline() {
+  return new Response('Offline', {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: { 'Content-Type': 'text/plain' }
+  });
+}

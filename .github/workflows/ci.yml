@@ -1,0 +1,102 @@
+# Required checks for main (GIT_SOURCE_OF_TRUTH sections 3, 7, 9).
+# The job names below are the status check names that scripts/bootstrap.sh
+# marks as required. Rename a job here and you must rename it there too.
+# Do not add paths or paths-ignore filters: a required check whose workflow
+# never starts leaves every pull request stuck at "Expected" forever.
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # This site is one static page served from the repository root. The only
+      # build step is the one Netlify runs (netlify.toml): write version.json.
+      - name: Run the Netlify build command
+        run: node scripts/version.mjs
+
+      - name: Check the build output and the page
+        run: |
+          node -e 'const v=JSON.parse(require("fs").readFileSync("version.json","utf8")); if (!/^\d{4}-\d{2}-\d{2}$/.test(v.updated)) { console.error("version.json has no commit date"); process.exit(1) }'
+          test -s index.html
+          node --check whysice-motion.js
+          node --check sw.js
+
+  changelog:
+    name: changelog
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require a CHANGELOG entry or the no-user-facing-change label
+        env:
+          BASE: ${{ github.base_ref }}
+          SKIP: ${{ contains(github.event.pull_request.labels.*.name, 'no-user-facing-change') }}
+        run: |
+          if [ "$SKIP" = "true" ]; then
+            echo "Label no-user-facing-change is set. No CHANGELOG entry required."
+            exit 0
+          fi
+          if ! git diff --name-only "origin/$BASE...HEAD" | grep -x 'CHANGELOG.md' >/dev/null; then
+            echo "::error::This pull request does not touch CHANGELOG.md. Add a line under Unreleased, or add the no-user-facing-change label (GIT_SOURCE_OF_TRUTH section 1, rule 6)."
+            exit 1
+          fi
+          if ! git diff "origin/$BASE...HEAD" -- CHANGELOG.md | grep -E '^\+(- |## \[)' >/dev/null; then
+            echo "::error::CHANGELOG.md changed but no entry line or version heading was added."
+            exit 1
+          fi
+          echo "CHANGELOG entry found."
+
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Title must be a valid commit subject line
+        env:
+          # Passed through env, never interpolated into the script, so a
+          # crafted title cannot inject shell commands.
+          TITLE: ${{ github.event.pull_request.title }}
+        run: sh scripts/check-subject.sh "$TITLE"
+
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks over full history
+        # Runs the gitleaks container directly. The gitleaks GitHub Action needs
+        # a paid license key on organization accounts; the container does not.
+        # Pin the tag to a specific release once this repo is set up.
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "$PWD:/repo" \
+            ghcr.io/gitleaks/gitleaks:latest \
+            detect --source=/repo --redact --no-banner -v

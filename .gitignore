@@ -1,1 +1,48 @@
+# Secrets. Never commit these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Dependencies
+node_modules/
+.pnpm-store/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+build/
+out/
+.next/
+.astro/
+.netlify/
+.vercel/
+coverage/
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local hook manager overrides
+lefthook-local.yml
+
+# Generated at deploy time by scripts/version.mjs
 version.json
+
+# Local agent settings (per machine, not shared)
+.claude/settings.local.json

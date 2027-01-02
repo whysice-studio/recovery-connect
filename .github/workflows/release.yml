@@ -1,0 +1,74 @@
+# Creates the GitHub Release when a version tag is pushed (GIT_SOURCE_OF_TRUTH section 8).
+# Refuses lightweight tags, tags not on main, tags that disagree with the
+# version source, and versions with no CHANGELOG section.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag, version, and changelog
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Re-fetch the tag itself: checkout can leave a lightweight ref in
+          # place of the annotated tag object, which would make the next
+          # check pass or fail for the wrong reason.
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+
+          if [ "$(git cat-file -t "$TAG")" != "tag" ]; then
+            echo "::error::$TAG is a lightweight tag. Delete it and recreate it with git tag -a or scripts/release.sh tag."
+            exit 1
+          fi
+
+          VER="${TAG#v}"
+          if ! grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' <<<"$VER"; then
+            echo "::error::$TAG is not vMAJOR.MINOR.PATCH."
+            exit 1
+          fi
+
+          if ! git merge-base --is-ancestor "$TAG" origin/main; then
+            echo "::error::$TAG does not point at a commit on main."
+            exit 1
+          fi
+
+          if [ -f VERSION ]; then
+            SRC="$(tr -d '[:space:]' < VERSION)"
+          elif [ -f package.json ]; then
+            SRC="$(jq -r .version package.json)"
+          else
+            echo "::error::No VERSION file or package.json to compare the tag against."
+            exit 1
+          fi
+          if [ "$SRC" != "$VER" ]; then
+            echo "::error::Tag says $VER but the version source says $SRC."
+            exit 1
+          fi
+
+          awk -v v="$VER" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::CHANGELOG.md has no section for [$VER], or the section is empty."
+            exit 1
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --title "$TAG" --notes-file release-notes.md --verify-tag

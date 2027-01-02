@@ -1,0 +1,8 @@
+
+# Subject: imperative, capitalized, about 50 chars, no period. "Add", not "Added".
+#
+# Body: wrap at 72. Why this change, and how behavior differed before.
+#
+# Trailers (last, one per line):
+# Closes #<issue>
+# Co-authored-by: Name <email>

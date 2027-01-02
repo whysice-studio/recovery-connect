@@ -1,0 +1,32 @@
+name: Bug report
+description: Something that worked, or should work, does not.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The git describe string from the app footer or about page, or the release tag.
+      placeholder: v1.4.0-12-gabc1234
+  - type: textarea
+    id: context
+    attributes:
+      label: Environment and anything else
+      description: Browser, device, account type, screenshots, logs. Never paste secrets or personal data.

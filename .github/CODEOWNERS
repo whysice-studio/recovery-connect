@@ -1,0 +1,7 @@
+# Who must review which paths (GIT_SOURCE_OF_TRUTH section 3).
+# Later lines win. Use GitHub usernames or org teams.
+* @whysice
+
+# Workflow and protection changes always need the owner.
+/.github/ @whysice
+/GIT_SOURCE_OF_TRUTH.md @whysice

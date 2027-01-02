@@ -92,3 +92,43 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Reference material and working notes live in the repository but are not part of the site.
+# Folder rules cover anything a future branch adds under these paths; Netlify splats only match at the end of a path,
+# so every folder that must stay private needs its own rule here.
+
+[[redirects]]
+  from = "/mockups/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/research/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/memory/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/verification/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/TASKS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/dashboard.html"
+  to = "/404.html"
+  status = 404
+  force = true

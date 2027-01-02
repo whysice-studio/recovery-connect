@@ -21,6 +21,7 @@ New entries go under Unreleased, in [Keep a Changelog](https://keepachangelog.co
 
 ### Fixed
 
+- Every statement of how listings were checked now says the same thing: compiled from public sources in February 2026 and not yet verified by phone. The About page, footer and printed packets used to claim listings were checked by phone while the home page and Counseling & treatment said they were not; the data and the 2026-12-30 entry support the second.
 - Offline: a request for a page asset that was never cached now gets a clear "Offline" answer from the service worker instead of an unexplained network error.
 
 ## [0.1.0] - 2026-12-30

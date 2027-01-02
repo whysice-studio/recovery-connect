@@ -12,6 +12,7 @@ New entries go under Unreleased, in [Keep a Changelog](https://keepachangelog.co
 
 - The license file is now named LICENSE so GitHub recognizes it. The text is unchanged.
 - Repository housekeeping files are no longer reachable as pages on the live site.
+- The mockups/, research/, memory/ and verification/ folders, TASKS.md and dashboard.html now answer 404 on the live site, so reference material and working notes cannot leak from the published root.
 
 ### Removed
 

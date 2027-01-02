@@ -6,6 +6,7 @@ New entries go under Unreleased, in [Keep a Changelog](https://keepachangelog.co
 
 ### Added
 
+- A data lint, `node scripts/lint-data.mjs`, that CI runs on every pull request: it parses the page's inline script and provider JSON, and fails on a phone number or name present in both data stores, a need or section that does not exist, a pocket packet item that does not resolve, an address town that no county list knows, or a listing with no way to contact it. The data errors the page has today are listed in `scripts/lint-data.known.txt` so they can be fixed one branch at a time; a fix removes its line.
 - The Git workflow standard for this repository: GIT_SOURCE_OF_TRUTH.md, CLAUDE.md, a README, CI checks (build-test, changelog, pr-title, secret-scan), release automation, commit hooks, CODEOWNERS, and pull request and issue templates.
 
 ### Changed

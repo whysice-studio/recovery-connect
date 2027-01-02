@@ -31,7 +31,10 @@ To run the same checks CI runs:
 node scripts/version.mjs
 node --check whysice-motion.js
 node --check sw.js
+node scripts/lint-data.mjs
 ```
+
+`scripts/lint-data.mjs` checks the listing data inside `index.html`: the inline script parses, no phone number or name appears in both data stores, every need and section exists, every pocket packet item resolves, every address town is in a county list, and every listing has a way to contact it. Errors that are accepted for now are listed in `scripts/lint-data.known.txt`; remove a line there in the same pull request that fixes it, and treat a pull request that adds a line as one that needs a reason.
 
 ## How it deploys
 

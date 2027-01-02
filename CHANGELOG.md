@@ -21,6 +21,7 @@ New entries go under Unreleased, in [Keep a Changelog](https://keepachangelog.co
 
 ### Fixed
 
+- 988, Maine Crisis Line, 211 Maine, NAMI Maine, the Peer Support Warmline, Milestone Recovery and MaineHealth Behavioral Health were each stored twice, once in the listings and once in the MaineCare provider data, so they showed as two cards in search and on category pages. Each is now one record; the web addresses the removed copies carried were kept.
 - Offline: a request for a page asset that was never cached now gets a clear "Offline" answer from the service worker instead of an unexplained network error.
 
 ## [0.1.0] - 2026-12-30

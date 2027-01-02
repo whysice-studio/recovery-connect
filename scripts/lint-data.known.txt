@@ -1,16 +1,7 @@
 # Known data errors accepted by scripts/lint-data.mjs. One exact error line each.
 # Delete a line in the same pull request that fixes it. Adding a line is a review decision, not a fix.
 # Regenerate with: node scripts/lint-data.mjs --write-known
-phone 988 appears in both data stores: listing "988 Suicide & Crisis Lifeline", provider "988 Suicide and Crisis Lifeline / Maine Crisis Line"
-phone 8885681112 appears in both data stores: listing "Maine Crisis Line", provider "988 Suicide and Crisis Lifeline / Maine Crisis Line"
-phone 8667719276 appears in both data stores: listing "Peer Support Warmline", provider "Maine Peer Support Line (operated by Sweetser)"
-phone 211 appears in both data stores: listing "211 Maine", listing "211 Maine: Food", listing "211 Maine: Housing", provider "211 Maine", provider "OPTIONS Liaisons (overdose response and recovery navigation)"
-phone 8442920111 appears in both data stores: listing "MaineHealth MOUD", listing "MaineHealth Behavioral Health", provider "MaineHealth Behavioral Health (Maine Behavioral Healthcare)"
-phone 8004645767 appears in both data stores: listing "NAMI Maine", provider "NAMI Maine"
-phone 2077754790 appears in both data stores: listing "Milestone Recovery", provider "Milestone Recovery"
-name "211 Maine" appears 2 times; search dedupes by name so only one shows
-name "NAMI Maine" appears 2 times; search dedupes by name so only one shows
-name "Milestone Recovery" appears 2 times; search dedupes by name so only one shows
+phone 211 appears in both data stores: listing "211 Maine", listing "211 Maine: Food", listing "211 Maine: Housing", provider "OPTIONS Liaisons (overdose response and recovery navigation)"
 listing "Maine State Prison" town "Warren" is not in any county's town list, so it never sorts as local
 listing "Mountain View Correctional Facility" town "Charleston" is not in any county's town list, so it never sorts as local
 listing "Bolduc Correctional Facility" town "Warren" is not in any county's town list, so it never sorts as local
